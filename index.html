@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>珠宝库存管理</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>珠宝库存管理中心</h1>
+      <p class="app-subtitle">查询库存、查看详情并追踪状态变更</p>
+    </header>
+
+    <main>
+      <section id="inventoryView" class="inventory-view">
+        <div class="toolbar">
+          <div class="filters">
+            <label>
+              <span>搜索</span>
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="按名称、编号或描述搜索"
+                autocomplete="off"
+              />
+            </label>
+            <label>
+              <span>类别</span>
+              <select id="categoryFilter"></select>
+            </label>
+            <label>
+              <span>归属</span>
+              <select id="ownershipFilter"></select>
+            </label>
+            <label>
+              <span>状态</span>
+              <select id="statusFilter"></select>
+            </label>
+          </div>
+        </div>
+
+        <div id="inventoryContainer" class="card-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="detailView" class="detail-view hidden" aria-live="polite"></section>
+    </main>
+
+    <template id="inventoryCardTemplate">
+      <article class="inventory-card" tabindex="0">
+        <div class="card-image">
+          <img alt="珠宝图片" />
+          <span class="status-badge"></span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title"></h3>
+          <dl class="card-meta"></dl>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="scripts/app.js"></script>
+  </body>
+</html>
